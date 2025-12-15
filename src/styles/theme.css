@@ -1,0 +1,22 @@
+:root {
+  --hud-h: 42px;
+  --hud-radius: 16px;
+
+  --hud-bg: rgba(8, 10, 14, 0.58);
+  --hud-bg2: rgba(10, 14, 18, 0.34);
+  --hud-border: rgba(255, 255, 255, 0.10);
+  --hud-border-hi: rgba(140, 220, 255, 0.22);
+
+  --hud-text: rgba(235, 245, 255, 0.92);
+  --hud-muted: rgba(170, 190, 210, 0.78);
+  --hud-dim: rgba(130, 150, 170, 0.55);
+
+  --hud-cyan: rgba(90, 220, 255, 0.95);
+  --hud-teal: rgba(120, 255, 210, 0.92);
+  --hud-warn: rgba(255, 195, 80, 0.96);
+  --hud-crit: rgba(255, 82, 94, 0.96);
+
+  --hud-font: ui-sans-serif, system-ui, "Segoe UI Variable", "Segoe UI", "Inter", sans-serif;
+  --hud-mono: ui-monospace, "Cascadia Mono", "JetBrains Mono", "SF Mono", Consolas, monospace;
+}
+

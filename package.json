@@ -1,0 +1,45 @@
+{
+  "name": "pulsehud",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PulseHUD - a lightweight always-on-top Windows HUD (CPU/MEM/NET).",
+  "author": "dains",
+  "license": "UNLICENSED",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "predev": "npm run icons",
+    "dev": "concurrently -k -r \"npm:dev:renderer\" \"npm:dev:electron:watch\" \"npm:dev:electron:run\"",
+    "dev:renderer": "vite --port 5173 --strictPort",
+    "dev:electron:watch": "tsup --watch",
+    "dev:electron:run": "wait-on tcp:5173 && wait-on dist-electron/main.js && cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electronmon dist-electron/main.js",
+    "icons": "node scripts/generate-icons.mjs",
+    "clean:winCodeSign-cache": "node scripts/clean-winCodeSign-cache.mjs",
+    "build": "npm run build:renderer && npm run build:electron",
+    "build:renderer": "vite build",
+    "build:electron": "tsup",
+    "pack": "npm run icons && npm run build && electron-builder -c electron-builder.yml --dir",
+    "dist": "npm run icons && npm run build && electron-builder -c electron-builder.yml",
+    "start": "electron dist-electron/main.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "electron:build": "vite build && electron-builder -c electron-builder.yml"
+  },
+  "dependencies": {
+    "systeminformation": "^5.27.13",
+    "vue": "^3.5.25"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.2",
+    "@resvg/resvg-js": "^2.6.2",
+    "@vitejs/plugin-vue": "^6.0.3",
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12",
+    "electronmon": "^2.0.4",
+    "png-to-ico": "^2.1.8",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.7",
+    "wait-on": "^9.0.3"
+  }
+}

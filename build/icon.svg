@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0A0E14"/>
+      <stop offset="55%" stop-color="#101826"/>
+      <stop offset="100%" stop-color="#0B0F16"/>
+    </linearGradient>
+
+    <radialGradient id="shineA" cx="0.18" cy="0.08" r="0.8">
+      <stop offset="0%" stop-color="#5ADCFF" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#5ADCFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#5ADCFF" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="shineB" cx="0.84" cy="0.92" r="0.9">
+      <stop offset="0%" stop-color="#78FFD2" stop-opacity="0.18"/>
+      <stop offset="60%" stop-color="#78FFD2" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#78FFD2" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="pulse" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#78FFD2" stop-opacity="0.96"/>
+      <stop offset="55%" stop-color="#5ADCFF" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#78FFD2" stop-opacity="0.92"/>
+    </linearGradient>
+
+    <filter id="panelShadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="18" result="blur"/>
+      <feOffset in="blur" dx="0" dy="22" result="off"/>
+      <feColorMatrix
+        in="off"
+        type="matrix"
+        values="0 0 0 0 0
+                0 0 0 0 0
+                0 0 0 0 0
+                0 0 0 0.42 0"
+        result="shadow"
+      />
+      <feMerge>
+        <feMergeNode in="shadow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="pulseGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="16" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect x="64" y="64" width="896" height="896" rx="220" fill="url(#bg)" filter="url(#panelShadow)"/>
+  <rect x="64" y="64" width="896" height="896" rx="220" fill="url(#shineA)"/>
+  <rect x="64" y="64" width="896" height="896" rx="220" fill="url(#shineB)"/>
+
+  <rect x="84" y="84" width="856" height="856" rx="206" fill="none" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="10"/>
+  <rect x="112" y="112" width="800" height="800" rx="188" fill="none" stroke="#5ADCFF" stroke-opacity="0.12" stroke-width="8"/>
+
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path
+      d="M 216 270 H 330 M 270 216 V 330"
+      stroke="#5ADCFF"
+      stroke-opacity="0.34"
+      stroke-width="22"
+    />
+    <path
+      d="M 808 270 H 694 M 754 216 V 330"
+      stroke="#78FFD2"
+      stroke-opacity="0.30"
+      stroke-width="22"
+    />
+    <path
+      d="M 216 754 H 330 M 270 808 V 694"
+      stroke="#78FFD2"
+      stroke-opacity="0.26"
+      stroke-width="22"
+    />
+    <path
+      d="M 808 754 H 694 M 754 808 V 694"
+      stroke="#5ADCFF"
+      stroke-opacity="0.26"
+      stroke-width="22"
+    />
+  </g>
+
+  <g filter="url(#pulseGlow)">
+    <path
+      d="M 168 548 H 324 L 392 548 L 452 548 L 506 392 L 574 696 L 632 548 L 694 548 L 736 508 L 772 548 H 856"
+      fill="none"
+      stroke="url(#pulse)"
+      stroke-width="72"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M 168 548 H 324 L 392 548 L 452 548 L 506 392 L 574 696 L 632 548 L 694 548 L 736 508 L 772 548 H 856"
+      fill="none"
+      stroke="#FFFFFF"
+      stroke-opacity="0.12"
+      stroke-width="10"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </g>
+</svg>
